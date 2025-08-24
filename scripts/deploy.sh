@@ -27,7 +27,9 @@ git branch -M main
 # Check if repo exists, else create
 if ! gh repo view "$GITHUB_USER/$REPO_NAME" > /dev/null 2>&1; then
   echo "📦 Repo not found. Creating new repo..."
-  gh repo create "$GITHUB_USER/$REPO_NAME" --public --source=. --remote=origin --push
+  gh repo create "$GITHUB_USER/$repo" --public --source=. --remote=origin --push || true
+  git remote set-url origin https://github.com/$GITHUB_USER/$repo.git
+  git push -u origin main
 else
   echo "📦 Repo exists. Pushing latest changes..."
   git remote add origin "$REPO_URL" 2>/dev/null || true
